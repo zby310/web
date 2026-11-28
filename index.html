@@ -23,26 +23,72 @@ dialog .close { position:sticky; top:0; background:var(--paper); z-index:1; }
 #concept-note { margin: 0 0 1.5rem; max-width: 80ch; }
 #concept-note h3 { font-weight: 600; font-family: inherit; font-size: .95rem; line-height: 1.5; letter-spacing: .02em; }
 #concept-note p { margin: .5rem 0; font-size: .9rem; line-height: 1.7; }
+
+.film-details { margin: 0 0 1.5rem; max-width: 76ch; }
+.film-description { margin-top: 1rem; font-size: .95rem; }
+.film-description p { margin: .65rem 0 0; }
+.media-image-button, .portrait-view { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.portrait-view { align-self: start; }
+.media-image-button:focus-visible, .portrait-view:focus-visible, .image-viewer button:focus-visible { outline: 2px solid #be811d; outline-offset: 3px; }
+dialog.image-viewer { box-sizing: border-box; width: min(1180px, calc(100vw - 28px)); max-width: none; height: min(92dvh, 860px); max-height: none; padding: 0; background: #17100d; color: #fff9ef; overflow: hidden; }
+.image-viewer::backdrop { background: rgb(16 10 8 / .88); }
+.viewer-layout { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+.viewer-header, .viewer-controls { display: flex; align-items: center; gap: .5rem; padding: .65rem .8rem; }
+.viewer-header { justify-content: space-between; }
+html .image-viewer #viewer-title { font: 600 1rem/1.35 system-ui, sans-serif; letter-spacing: normal; text-transform: none; margin: 0; padding: 0; }
+.viewer-controls { justify-content: center; border-top: 1px solid #fff3; }
+.image-viewer button { min-width: 44px; min-height: 44px; padding: .25rem .55rem; color: inherit; background: #fff1; border: 1px solid #fff4; border-radius: 5px; font: 600 1rem/1 system-ui, sans-serif; }
+.image-viewer button:hover { background: #fff3; }
+.image-viewer button:disabled { opacity: .45; cursor: default; }
+#viewer-counter { min-width: 3rem; text-align: center; font-size: .9rem; }
+.viewer-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-width: 0; min-height: 0; overflow: hidden; touch-action: none; user-select: none; }
+.viewer-stage.is-zoomed { cursor: grab; }
+.viewer-stage.is-dragging { cursor: grabbing; }
+.viewer-image { display: block; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; object-fit: contain; pointer-events: none; }
+@media (max-width: 600px) { dialog.image-viewer { width: calc(100vw - 12px); height: 94dvh; } .viewer-controls { gap: .35rem; padding-inline: .3rem; } }
+
 </style></head><body>
 <header><a data-en="Zhang Binyue." data-zh="張瀕月" class="brand" href="#home">Zhang Binyue.</a><nav id="navigation" aria-label="Main navigation" data-en-aria="Main navigation" data-zh-aria="主導覽"><a data-en="HOME" data-zh="首頁" href="#home">HOME</a><a data-en="ABOUT ME" data-zh="關於我" href="#about">ABOUT ME</a><a data-en="MY WORK" data-zh="我的作品" href="#work">MY WORK</a><a data-en="CONTACT" data-zh="聯絡方式" href="#contact" class="nav-contact">CONTACT</a></nav><div class="header-controls"><div class="language-switch" role="group" aria-label="Language / 語言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><button data-language="zh" lang="zh-Hant" aria-label="切換為繁體中文" aria-pressed="false">繁</button><span aria-hidden="true">/</span><button data-language="en" lang="en" aria-label="Switch to English" aria-pressed="true">EN</button></div><button data-en="Menu" data-zh="選單" class="menu" aria-expanded="false" aria-controls="navigation">Menu</button></div></header>
 <main><section class="hero" id="home"><svg class="landscape" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-en-aria="Illustrative landscape placeholder" data-zh-aria="風景示意圖，待替換" aria-label="Illustrative landscape placeholder" role="img"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8f9791"/><stop offset=".65" stop-color="#d8c5a2"/><stop offset="1" stop-color="#aaa784"/></linearGradient><linearGradient id="land" x2=".3" y2="1"><stop stop-color="#7e8567"/><stop offset="1" stop-color="#394b3c"/></linearGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter></defs><g filter="url(#grain)"><path fill="url(#sky)" d="M0 0h1600v1000H0z"/><circle cx="1120" cy="290" r="90" fill="#e8d9b2" opacity=".55"/><path d="M0 510Q180 400 400 480T800 470T1200 440T1600 490V1000H0Z" fill="#91947e"/><path d="M0 620Q300 430 590 570T1100 540T1600 560V1000H0Z" fill="#6c795f"/><path d="M0 660Q450 720 720 610T1600 670V1000H0Z" fill="url(#land)"/><path d="M800 610Q1030 700 680 820T780 1000H530Q410 840 690 790T750 620Z" fill="#b6ae88"/><path d="M0 800Q300 640 530 810L610 1000H0Z" fill="#525d3c"/><path d="M1100 810Q1300 670 1600 720V1000H900Z" fill="#555f45"/></g></svg><span data-en="PORTFOLIO PREVIEW · PLACEHOLDER VISUAL" data-zh="作品集預覽 · 首圖待替換" class="hero-note mono">PORTFOLIO PREVIEW · PLACEHOLDER VISUAL</span><div class="hero-content"><p data-en="DESIGN · PHOTOGRAPHY · DIRECTING · AI CREATION" data-zh="設計 · 攝影 · 導演 · AI 創作" class="eyebrow">DESIGN · PHOTOGRAPHY · DIRECTING · AI CREATION</p><h1><span data-en="I SENSE IN THIS WORLD A DESIRE FOR SOMETHING THRILLING." data-zh="我預感這個世界有某種富於刺激的欲望" >I SENSE IN THIS WORLD A DESIRE FOR SOMETHING THRILLING.</span></h1><div class="hero-bottom"><p data-en="Keep gathering. Keep creating." data-zh="保持積累，保持創作" >Keep gathering. Keep creating.</p></div></div></section>
 <div class="marquee"><span data-en="DESIGN WITH INTENTION" data-zh="以設計傳達想法" >DESIGN WITH INTENTION</span><span data-en="IMAGES WITH FEELING" data-zh="以影像承載感受" >IMAGES WITH FEELING</span><span data-en="STORIES IN MOTION" data-zh="讓故事流動" class="extra">STORIES IN MOTION</span></div>
-<section class="section about" id="about"><img class="profile-photo" src="assets/portrait.jpg" alt="張瀕月 · Zhang Binyue" decoding="async"><div><h2 data-en="ABOUT ME" data-zh="關於我" class="eyebrow">ABOUT ME</h2><dl class="about-list"><div class="about-row"><dt data-en="Name" data-zh="姓名" >Name</dt><dd><span data-en="Zhang Binyue · 張瀕月" data-zh="張瀕月" >Zhang Binyue · 張瀕月</span></dd></div><div class="about-row"><dt data-en="Age" data-zh="年齡" >Age</dt><dd><span data-en="22" data-zh="22 歲" >22</span></dd></div><div class="about-row"><dt data-en="Education" data-zh="學歷" >Education</dt><dd><div class="education-item"><strong data-en="Bachelor’s · New Media Art" data-zh="本科 · 新媒體藝術" >Bachelor’s · New Media Art</strong><span data-en="Sichuan Conservatory of Music" data-zh="四川音樂學院" >Sichuan Conservatory of Music</span></div><div class="education-item"><strong data-en="Postgraduate study · New Media and Social Media" data-zh="研究生在讀 · 新媒體與社交媒體" >Postgraduate study · New Media and Social Media</strong><span data-en="The Education University of Hong Kong · Currently enrolled" data-zh="香港教育大學 · 在讀" >The Education University of Hong Kong · Currently enrolled</span></div></dd></div><div class="about-row employment"><dt data-en="Experience" data-zh="工作經歷" >Experience</dt><dd><strong data-en="Hotel Operations Supervisor | New Media and Platform Operations" data-zh="酒店運營主管｜新媒體與平台運營" >Hotel Operations Supervisor | New Media and Platform Operations</strong><span>2024.06 — 2025.07</span><p data-en="Managed the hotel’s online platforms, photographed its spaces, produced visual materials, and edited and published promotional content. Used guest needs and feedback to improve online listings and the customer service experience." data-zh="負責酒店線上平台運營、空間攝影、視覺素材製作及推廣內容編輯與發布，結合用戶需求與消費反饋，優化線上內容展示及客戶服務體驗。" >Managed the hotel’s online platforms, photographed its spaces, produced visual materials, and edited and published promotional content. Used guest needs and feedback to improve online listings and the customer service experience.</p></dd></div></dl></div></section>
+<section class="section about" id="about"><button class="portrait-view" type="button" aria-label="View portrait" data-en-aria="View portrait" data-zh-aria="查看個人照片"><img class="profile-photo" src="assets/portrait.jpg" alt="張瀕月 · Zhang Binyue" decoding="async"></button><div><h2 data-en="ABOUT ME" data-zh="關於我" class="eyebrow">ABOUT ME</h2><dl class="about-list"><div class="about-row"><dt data-en="Name" data-zh="姓名" >Name</dt><dd><span data-en="Zhang Binyue · 張瀕月" data-zh="張瀕月" >Zhang Binyue · 張瀕月</span></dd></div><div class="about-row"><dt data-en="Age" data-zh="年齡" >Age</dt><dd><span data-en="22" data-zh="22 歲" >22</span></dd></div><div class="about-row"><dt data-en="Education" data-zh="學歷" >Education</dt><dd><div class="education-item"><strong data-en="Bachelor’s · New Media Art" data-zh="本科 · 新媒體藝術" >Bachelor’s · New Media Art</strong><span data-en="Sichuan Conservatory of Music" data-zh="四川音樂學院" >Sichuan Conservatory of Music</span></div><div class="education-item"><strong data-en="Postgraduate study · New Media and Social Media" data-zh="研究生在讀 · 新媒體與社交媒體" >Postgraduate study · New Media and Social Media</strong><span data-en="The Education University of Hong Kong · Currently enrolled" data-zh="香港教育大學 · 在讀" >The Education University of Hong Kong · Currently enrolled</span></div></dd></div><div class="about-row employment"><dt data-en="Experience" data-zh="工作經歷" >Experience</dt><dd><strong data-en="Hotel Operations Supervisor | New Media and Platform Operations" data-zh="酒店運營主管｜新媒體與平台運營" >Hotel Operations Supervisor | New Media and Platform Operations</strong><span>2024.06 — 2025.07</span><p data-en="Managed the hotel’s online platforms, photographed its spaces, produced visual materials, and edited and published promotional content. Used guest needs and feedback to improve online listings and the customer service experience." data-zh="負責酒店線上平台運營、空間攝影、視覺素材製作及推廣內容編輯與發布，結合用戶需求與消費反饋，優化線上內容展示及客戶服務體驗。" >Managed the hotel’s online platforms, photographed its spaces, produced visual materials, and edited and published promotional content. Used guest needs and feedback to improve online listings and the customer service experience.</p></dd></div></dl></div></section>
 <section class="section" id="work"><div class="section-head"><h2 data-en="My Work" data-zh="我的作品" >My Work</h2></div><div class="filters" role="group" data-en-aria="Filter work" data-zh-aria="篩選作品" aria-label="Filter work"><button data-en="All work" data-zh="全部作品" class="filter" data-filter="all" aria-pressed="true">All work</button>
 <button data-en="Directing" data-zh="導演作品" class="filter" data-filter="directing" aria-pressed="false">Directing</button>
 <button data-en="AI Creation" data-zh="AI 創作" class="filter" data-filter="ai" aria-pressed="false">AI Creation</button>
 <button data-en="Photography" data-zh="攝影作品" class="filter" data-filter="photography" aria-pressed="false">Photography</button>
-<button data-en="Design" data-zh="設計作品" class="filter" data-filter="design" aria-pressed="false">Design</button></div><p class="work-status" aria-live="polite"></p><div class="grid"><button class="project" data-project="takeoff" data-category="directing"><div class="art gallery-cover"><img src="assets/takeoff/1.png" alt="" loading="lazy" decoding="async"></div><div class="project-meta"><span data-en="Directing" data-zh="導演作品" >Directing</span><span data-en="2 images · 1 video" data-zh="2 張圖片 · 1 部影片" >2 images · 1 video</span></div><h3 data-en="Before Take Off" data-zh="離地之前" >Before Take Off</h3></button>
-<button class="project" data-project="aquarium" data-category="ai"><div class="art gallery-cover"><img src="assets/aquarium/1.png" alt="" loading="lazy" decoding="async"></div><div class="project-meta"><span data-en="AI Creation" data-zh="AI 創作" >AI Creation</span><span data-en="4 images · 1 video" data-zh="4 張圖片 · 1 部影片" >4 images · 1 video</span></div><h3 data-en="Fish Tank Arcade" data-zh="魚缸遊戲機" >Fish Tank Arcade</h3></button>
+<button data-en="Design" data-zh="設計作品" class="filter" data-filter="design" aria-pressed="false">Design</button></div><p class="work-status" aria-live="polite"></p><div class="grid"><button class="project" data-project="takeoff" data-category="directing"><div class="art gallery-cover"><img src="assets/takeoff/1.png" alt="" loading="lazy" decoding="async"></div><div class="project-meta"><span data-en="Directing" data-zh="導演作品" >Directing</span><span data-en="2 images · 1 video" data-zh="2 張圖片 · 1 部影片">2 images · 1 video</span></div><h3 data-en="Before Take Off" data-zh="離地之前" >Before Take Off</h3></button>
+<button class="project" data-project="aquarium" data-category="ai"><div class="art gallery-cover"><img src="assets/aquarium/1.png" alt="" loading="lazy" decoding="async"></div><div class="project-meta"><span data-en="AI Creation" data-zh="AI 創作" >AI Creation</span><span data-en="4 images · 1 video" data-zh="4 張圖片 · 1 部影片">4 images · 1 video</span></div><h3 data-en="Fish Tank Arcade" data-zh="魚缸遊戲機" >Fish Tank Arcade</h3></button>
 <button class="project" data-project="last-supply" data-category="ai"><div class="art gallery-cover"><img src="assets/last-supply/1.jpg" alt="" loading="lazy" decoding="async"></div><div class="project-meta"><span data-en="AI Creation" data-zh="AI 創作" >AI Creation</span><span data-en="7 images" data-zh="7 張圖片" >7 images</span></div><h3 data-en="The Last Supply" data-zh="最後的補給" >The Last Supply</h3></button>
-<button class="project" data-project="tree" data-category="ai"><div class="art gallery-cover"><img src="assets/tree/1.png" alt="" loading="lazy" decoding="async"></div><div class="project-meta"><span data-en="AI Creation" data-zh="AI 創作" >AI Creation</span><span data-en="3 images · 1 video" data-zh="3 張圖片 · 1 部影片" >3 images · 1 video</span></div><h3 data-en="Tree" data-zh="樹" >Tree</h3></button>
+<button class="project" data-project="tree" data-category="ai"><div class="art gallery-cover"><img src="assets/tree/1.png" alt="" loading="lazy" decoding="async"></div><div class="project-meta"><span data-en="AI Creation" data-zh="AI 創作" >AI Creation</span><span data-en="3 images · 1 video" data-zh="3 張圖片 · 1 部影片">3 images · 1 video</span></div><h3 data-en="The Time of the Tree" data-zh="樹的時間" >The Time of the Tree</h3></button>
 <button class="project" data-project="photographs" data-category="photography"><div class="art gallery-cover"><img src="assets/photographs/1.png" alt="" loading="lazy" decoding="async"></div><div class="project-meta"><span data-en="Photography" data-zh="攝影作品" >Photography</span><span data-en="5 images" data-zh="5 張圖片" >5 images</span></div><h3 data-en="Photography" data-zh="攝影作品" >Photography</h3></button>
 <button class="project" data-project="designs" data-category="design"><div class="art gallery-cover"><img src="assets/designs/1.png" alt="" loading="lazy" decoding="async"></div><div class="project-meta"><span data-en="Design" data-zh="設計作品" >Design</span><span data-en="3 images" data-zh="3 張圖片" >3 images</span></div><h3 data-en="Design" data-zh="設計作品" >Design</h3></button></div></section>
 <section class="contact" id="contact"><p data-en="CONTACT" data-zh="聯絡方式" class="eyebrow">CONTACT</p><h2><span data-en="LET’S MAKE" data-zh="一起創作，" >LET’S MAKE</span><br><span data-en="SOMETHING MATTER." data-zh="讓想法發生。" >SOMETHING MATTER.</span></h2><p data-en="For creative collaborations, project enquiries, or simply a conversation." data-zh="歡迎洽談創作合作、交流作品，或分享新的想法。" >For creative collaborations, project enquiries, or simply a conversation.</p><a class="email" href="mailto:17711475100@163.com">17711475100@163.com</a><dl class="contact-list"><div class="contact-item"><dt><span data-en="REDnote ID" data-zh="小紅書 ID" >REDnote ID</span></dt><dd><span>1002673727</span><button data-en="COPY" data-zh="複製" class="copy-button" data-copy="1002673727" data-en-aria="Copy REDnote ID" data-zh-aria="複製小紅書 ID" aria-label="Copy REDnote ID">COPY</button></dd></div><div class="contact-item"><dt><span data-en="WeChat" data-zh="微信" >WeChat</span></dt><dd><span>Z1512386180_</span><button data-en="COPY" data-zh="複製" class="copy-button" data-copy="Z1512386180_" data-en-aria="Copy WeChat" data-zh-aria="複製微信" aria-label="Copy WeChat">COPY</button></dd></div><div class="contact-item"><dt><span data-en="WhatsApp" data-zh="WhatsApp" >WhatsApp</span></dt><dd><span>17711475100</span><button data-en="COPY" data-zh="複製" class="copy-button" data-copy="17711475100" data-en-aria="Copy WhatsApp" data-zh-aria="複製WhatsApp" aria-label="Copy WhatsApp">COPY</button></dd></div><div class="contact-item"><dt><span data-en="Phone" data-zh="電話" >Phone</span></dt><dd><a href="tel:69170394">6917 0394</a><button data-en="COPY" data-zh="複製" class="copy-button" data-copy="6917 0394" data-en-aria="Copy Phone" data-zh-aria="複製電話" aria-label="Copy Phone">COPY</button></dd></div></dl><p class="copy-status" role="status" aria-live="polite"></p></section></main>
 <footer><a data-en="Zhang Binyue." data-zh="張瀕月" href="#home" class="brand">Zhang Binyue.</a><p data-en="DESIGN · PHOTOGRAPHY · DIRECTING · AI CREATION" data-zh="設計 · 攝影 · 導演 · AI 創作" >DESIGN · PHOTOGRAPHY · DIRECTING · AI CREATION</p><p data-en="PORTFOLIO / WORK IN PROGRESS" data-zh="作品集 / 持續更新" >PORTFOLIO / WORK IN PROGRESS</p></footer>
-<dialog aria-labelledby="detail-title"><button data-en="CLOSE" data-zh="關閉" class="close" data-en-aria="Close project" data-zh-aria="關閉作品" aria-label="Close project">CLOSE</button><p class="eyebrow" id="detail-type"></p><h2 id="detail-title"></h2><section id="concept-note" hidden><h3 data-en="Concept design" data-zh="概念設計">Concept design</h3>
+<dialog aria-labelledby="detail-title"><button data-en="CLOSE" data-zh="關閉" class="close" data-en-aria="Close project" data-zh-aria="關閉作品" aria-label="Close project">CLOSE</button><p class="eyebrow" id="detail-type"></p><h2 id="detail-title"></h2>
+<section class="film-details" hidden>
+  <a class="button youtube-link" target="_blank" rel="noopener noreferrer" data-en="Watch on YouTube" data-zh="在 YouTube 觀看" data-en-aria="Watch on YouTube (opens in a new tab)" data-zh-aria="在 YouTube 觀看（在新分頁開啟）" aria-label="Watch on YouTube (opens in a new tab)">Watch on YouTube</a>
+  <div class="film-description"></div>
+</section>
+<section id="concept-note" hidden><h3 data-en="Concept design" data-zh="概念設計">Concept design</h3>
 <p data-en="At the height of commercial expansion into space, capital reached every corner of the Moon. Then, for reasons unknown, the boom ended. As civilization on Earth declined, humanity turned its appetite for resources to other planets in the solar system, gradually abandoning the Moon…" data-zh="在人類文明高度商業化與太空擴張的末期，資本曾經將觸角延伸至月球的每一個角落。然而，隨著某場未知的繁華退場以及地球文明的衰落，人類貪婪地開發太陽系的其它星球，人類在逐漸遺棄月球⋯">At the height of commercial expansion into space, capital reached every corner of the Moon. Then, for reasons unknown, the boom ended. As civilization on Earth declined, humanity turned its appetite for resources to other planets in the solar system, gradually abandoning the Moon…</p>
 <p data-en="Cola was once a staple for settlers in the cold darkness of space. The defining symbol of consumer culture on the Moon now stands alone in grey lunar dust that has barely changed in millions of years." data-zh="可樂曾是太空移民們在冰冷黑暗宇宙中的補給，代表著人類月球時期最極致消費標誌的可樂，孤零零地矗立在幾百萬年不曾改變的灰色月塵之中。">Cola was once a staple for settlers in the cold darkness of space. The defining symbol of consumer culture on the Moon now stands alone in grey lunar dust that has barely changed in millions of years.</p></section><div class="media-stage"></div></dialog>
+<dialog class="image-viewer" id="image-viewer" aria-labelledby="viewer-title">
+  <div class="viewer-layout">
+    <div class="viewer-header">
+      <h2 id="viewer-title"></h2>
+      <button type="button" id="viewer-close" autofocus data-en="Close" data-zh="關閉">Close</button>
+    </div>
+    <div class="viewer-stage"><img class="viewer-image" alt="" draggable="false"></div>
+    <div class="viewer-controls">
+      <button type="button" id="viewer-previous" aria-label="Previous image" data-en-aria="Previous image" data-zh-aria="上一張">←</button>
+      <span id="viewer-counter" aria-live="polite"></span>
+      <button type="button" id="viewer-next" aria-label="Next image" data-en-aria="Next image" data-zh-aria="下一張">→</button>
+      <button type="button" id="viewer-zoom-out" aria-label="Zoom out" data-en-aria="Zoom out" data-zh-aria="縮小">−</button>
+      <button type="button" id="viewer-reset" aria-label="Reset zoom" data-en-aria="Reset zoom" data-zh-aria="重設縮放">100%</button>
+      <button type="button" id="viewer-zoom-in" aria-label="Zoom in" data-en-aria="Zoom in" data-zh-aria="放大">+</button>
+    </div>
+  </div>
+</dialog>
 <script>
 const projects=[
   {
@@ -56,8 +102,19 @@ const projects=[
       "assets/takeoff/1.png",
       "assets/takeoff/2.png"
     ],
-    "status": "pending",
-    "video": null
+    "youtube": {
+      "url": "https://youtu.be/upECKsGa6-c",
+      "paragraphs": [
+        [
+          "This experimental film unfolds through repeated, altered, and distorted bodily movements. As emotion builds, the body itself becomes a source of visual tension. I hope viewers feel a sense of pressure, something uncanny, or perhaps a kind of reflection that is difficult to name. That, too, is part of the experiment.",
+          "這是一部實驗影像，以重復、變形與扭曲的身體動作展開，在不斷累積的情緒中訴說肢體的視覺張力。希望觀眾在觀看時能感受到壓迫與詭譎，或者是難以名狀的沈思。這也是實驗的一部分。"
+        ],
+        [
+          "Raw background noise runs throughout the film. Low whispers lurk in the silence, like prayers that never cease deep in the subconscious. This is an obscure path of spiritual practice: the body is a cage for the soul, and the soul feeds on it, trying to turn against the flesh and break free. We long to lift off, yet we remain here.",
+          "全片鋪滿原始的底噪，潛伏於寂靜中的低聲絮語，如同潛意識深處未曾停息的禱告，這是一條晦暗的修行之路：身體是靈魂的牢籠，靈魂汲取其養分，試圖越過肉身的限制反噬出逃。我們渴望離地，但卻始終被留在此處。"
+        ]
+      ]
+    }
   },
   {
     "id": "aquarium",
@@ -72,8 +129,15 @@ const projects=[
       "assets/aquarium/3.png",
       "assets/aquarium/4.png"
     ],
-    "status": "pending",
-    "video": null
+    "youtube": {
+      "url": "https://youtu.be/GSxIDIS1sbQ",
+      "paragraphs": [
+        [
+          "We think we are making choices, yet little by little we lose the freedom to choose. When everything in view becomes familiar, do we realize that what traps us may be the very world we think we built ourselves?",
+          "我們以為自己在選擇，實際上卻逐漸失去了選擇的自由。當視野中的一切都變得熟悉，我們是否意識到，困住自己的，或許正是那個看似由自己構建的世界？"
+        ]
+      ]
+    }
   },
   {
     "id": "last-supply",
@@ -97,16 +161,23 @@ const projects=[
     "id": "tree",
     "category": "ai",
     "title": [
-      "Tree",
-      "樹"
+      "The Time of the Tree",
+      "樹的時間"
     ],
     "images": [
       "assets/tree/1.png",
       "assets/tree/2.png",
       "assets/tree/3.png"
     ],
-    "status": "pending",
-    "video": null
+    "youtube": {
+      "url": "https://youtu.be/8Fkw3vHKfog",
+      "paragraphs": [
+        [
+          "This installation records a sapling’s gradual growth into a mature tree. I see the tree as a living being with an inner life. It looks into a mirror, which reflects its changes. Here, we see rain during one stage of its growth. Water nourishes the branches, lending a moment of quiet to the process. What humans get to see is just one ten-thousandth of the tree’s life. It is a record on a vast, meditative scale.",
+          "這是一個展現樹苗逐漸長成大樹的動態記錄型裝置。我把樹看作是有心理狀態的生命，它會照鏡子，鏡面映照它的變化。眼前是生長過程中的一段下雨場景，雨水滋潤樹枝，讓生長的過程多了一份寧靜。而人類的觀賞只是佔據樹生命的萬分之一，這是一場宏大而富有禪意的記錄。"
+        ]
+      ]
+    }
   },
   {
     "id": "photographs",
@@ -149,39 +220,193 @@ function applyLanguage(next){language=next==='zh'?'zh':'en';document.documentEle
 document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.language)));
 menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',open);nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 function filterWork(category){activeCategory=category;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===category));document.querySelectorAll('.project').forEach(p=>p.hidden=category!=='all'&&p.dataset.category!==category);updateCount();}document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>filterWork(b.dataset.filter)));
+
+const imageViewer = document.querySelector('#image-viewer');
+const viewerStage = imageViewer.querySelector('.viewer-stage');
+const viewerImage = imageViewer.querySelector('.viewer-image');
+const previousImage = imageViewer.querySelector('#viewer-previous');
+const nextImage = imageViewer.querySelector('#viewer-next');
+const zoomOut = imageViewer.querySelector('#viewer-zoom-out');
+const zoomIn = imageViewer.querySelector('#viewer-zoom-in');
+const resetZoom = imageViewer.querySelector('#viewer-reset');
+const maximumZoom = 4;
+let gallery = null;
+let imageIndex = 0;
+let scale = 1;
+let offsetX = 0;
+let offsetY = 0;
+let gesture = null;
+
+function applyZoom() {
+  const box = viewerStage.getBoundingClientRect();
+  const xLimit = Math.max(0, (viewerImage.clientWidth * scale - box.width) / 2);
+  const yLimit = Math.max(0, (viewerImage.clientHeight * scale - box.height) / 2);
+  offsetX = Math.max(-xLimit, Math.min(xLimit, offsetX));
+  offsetY = Math.max(-yLimit, Math.min(yLimit, offsetY));
+  viewerImage.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + scale + ')';
+  viewerStage.classList.toggle('is-zoomed', scale > 1);
+  resetZoom.textContent = Math.round(scale * 100) + '%';
+  zoomOut.disabled = scale <= 1;
+  zoomIn.disabled = scale >= maximumZoom;
+}
+
+function setZoom(value) {
+  scale = Math.max(1, Math.min(maximumZoom, value));
+  applyZoom();
+}
+
+function showImage(index) {
+  const count = gallery.images.length;
+  imageIndex = (index + count) % count;
+  const title = pick(gallery.title);
+  const position = (imageIndex + 1) + ' / ' + count;
+  imageViewer.querySelector('#viewer-title').textContent = title;
+  imageViewer.querySelector('#viewer-counter').textContent = position;
+  previousImage.hidden = nextImage.hidden = count < 2;
+  viewerImage.src = gallery.images[imageIndex];
+  viewerImage.alt = title + ' · ' + position;
+  scale = 1;
+  offsetX = 0;
+  offsetY = 0;
+  applyZoom();
+}
+
+function openImageViewer(project, index) {
+  gallery = project;
+  showImage(index);
+  imageViewer.showModal();
+  applyZoom();
+}
+
+function moveImage(direction) {
+  if (gallery.images.length > 1) showImage(imageIndex + direction);
+}
+
+previousImage.addEventListener('click', () => moveImage(-1));
+nextImage.addEventListener('click', () => moveImage(1));
+zoomOut.addEventListener('click', () => setZoom(scale - 0.5));
+zoomIn.addEventListener('click', () => setZoom(scale + 0.5));
+resetZoom.addEventListener('click', () => setZoom(1));
+imageViewer.querySelector('#viewer-close').addEventListener('click', () => imageViewer.close());
+imageViewer.addEventListener('close', () => {
+  gesture = null;
+  gallery = null;
+  viewerStage.classList.remove('is-dragging');
+  viewerImage.removeAttribute('src');
+});
+imageViewer.addEventListener('keydown', event => {
+  const actions = {
+    ArrowLeft: () => moveImage(-1),
+    ArrowRight: () => moveImage(1),
+    '+': () => setZoom(scale + 0.5),
+    '=': () => setZoom(scale + 0.5),
+    '-': () => setZoom(scale - 0.5),
+    '0': () => setZoom(1)
+  };
+  if (Object.hasOwn(actions, event.key)) {
+    event.preventDefault();
+    actions[event.key]();
+  }
+});
+viewerStage.addEventListener('wheel', event => {
+  event.preventDefault();
+  if (event.deltaY) setZoom(scale + (event.deltaY < 0 ? 0.25 : -0.25));
+}, { passive: false });
+viewerStage.addEventListener('pointerdown', event => {
+  if (gesture || event.button !== 0) return;
+  gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, offsetX, offsetY, pan: scale > 1 };
+  if (event.isTrusted) viewerStage.setPointerCapture(event.pointerId);
+  viewerStage.classList.toggle('is-dragging', gesture.pan);
+});
+viewerStage.addEventListener('pointermove', event => {
+  if (!gesture?.pan || event.pointerId !== gesture.id) return;
+  offsetX = gesture.offsetX + event.clientX - gesture.x;
+  offsetY = gesture.offsetY + event.clientY - gesture.y;
+  applyZoom();
+});
+
+function finishGesture() {
+  gesture = null;
+  viewerStage.classList.remove('is-dragging');
+}
+
+viewerStage.addEventListener('pointerup', event => {
+  if (event.pointerId !== gesture?.id) return;
+  const dx = event.clientX - gesture.x;
+  const dy = event.clientY - gesture.y;
+  if (!gesture.pan && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) moveImage(dx < 0 ? 1 : -1);
+  finishGesture();
+});
+viewerStage.addEventListener('pointercancel', finishGesture);
+viewerStage.addEventListener('lostpointercapture', finishGesture);
+viewerImage.addEventListener('load', applyZoom);
+window.addEventListener('resize', () => { if (imageViewer.open) applyZoom(); });
+
+const portraitButton = document.querySelector('.portrait-view');
+portraitButton.addEventListener('click', () => {
+  const image = portraitButton.querySelector('img');
+  openImageViewer({ title: ['Zhang Binyue', '張瀕月'], images: [image.getAttribute('src')] }, 0);
+});
+
+
 function renderDetail() {
   const project = activeProject;
-  document.querySelector('#concept-note').hidden = project.id !== 'last-supply';
   const title = pick(project.title);
   document.querySelector('#detail-title').textContent = title;
   document.querySelector('#detail-type').textContent = pick(categories[project.category]);
+  document.querySelector('#concept-note').hidden = project.id !== 'last-supply';
+
+  const film = document.querySelector('.film-details');
+  const link = film.querySelector('.youtube-link');
+  const description = film.querySelector('.film-description');
+  film.hidden = !project.youtube;
+  description.replaceChildren();
+  if (project.youtube) {
+    link.href = project.youtube.url;
+    for (const paragraph of project.youtube.paragraphs) {
+      const body = document.createElement('p');
+      body.textContent = pick(paragraph);
+      description.append(body);
+    }
+  } else {
+    link.removeAttribute('href');
+  }
+
   const stage = document.querySelector('.media-stage');
   stage.replaceChildren();
-  if (project.video) {
-    const video = document.createElement('video');
-    video.src = project.video;
-    video.poster = project.images[0];
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = 'metadata';
-    video.setAttribute('aria-label',title);
-    stage.append(video);
-  }
-  project.images.forEach((src,index) => {
+  project.images.forEach((src, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'media-image-button';
+    const name = title + ' · ' + (index + 1) + ' / ' + project.images.length;
+    button.setAttribute('aria-label', pick(['View image', '查看圖片']) + ' · ' + name);
     const image = document.createElement('img');
     image.src = src;
-    image.alt = title + ' · ' + (index+1) + ' / ' + project.images.length;
+    image.alt = name;
     image.decoding = 'async';
-    stage.append(image);
+    button.append(image);
+    button.addEventListener('click', () => openImageViewer(project, index));
+    stage.append(button);
   });
-  if (project.status === 'pending') {
-    const message = document.createElement('p');
-    message.className = 'pending-film';
-    message.textContent = pick(['Video forthcoming','影片待補']);
-    stage.append(message);
-  }
 }
-document.querySelectorAll('button.project').forEach(button=>button.addEventListener('click',()=>{activeProject=projects.find(p=>p.id===button.dataset.project);renderDetail();dialog.showModal()}));document.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{dialog.querySelectorAll('video').forEach(v=>v.pause());activeProject=null;});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+
+document.querySelectorAll('button.project').forEach(button => {
+  button.addEventListener('click', () => {
+    activeProject = projects.find(project => project.id === button.dataset.project);
+    renderDetail();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+});
+dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => { activeProject = null; });
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+});
+
 document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{const value=button.dataset.copy;let copied=false;try{await navigator.clipboard.writeText(value);copied=true;}catch{const input=document.createElement('textarea');input.value=value;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();try{copied=document.execCommand('copy');}catch{}input.remove();button.focus();}document.querySelector('.copy-status').textContent=copied?pick(['Copied: ','已複製：'])+value:pick(['Please select and copy: ','請選取並複製：'])+value;}));
 let saved;try{saved=localStorage.getItem('portfolio-language');}catch{}applyLanguage(saved||'en');
 </script></body></html>
